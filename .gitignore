@@ -1,4 +1,3 @@
-# solo-manager GitHub sync ignores
 node_modules/
 vendor/
 dist/
@@ -23,3 +22,8 @@ __pycache__/
 *.log
 .env
 .env.*
+
+# 本项目的本地探针产物（可再生成）
+workload/*.jsonl
+workload/*.jsonl.gz
+!workload/README.md

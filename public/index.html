@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>流式读谱台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>流式读谱台</h1>
+      <div class="modes" role="tablist" aria-label="呈现模式">
+        <button id="mode-listen" class="mode active" role="tab" aria-selected="true">聆听主旋律</button>
+        <button id="mode-cue" class="mode" role="tab" aria-selected="false">只看提示</button>
+      </div>
+      <div class="status" id="status">就绪</div>
+    </header>
+
+    <main>
+      <section class="pane" aria-label="输入">
+        <div class="lane-head">
+          <h2>演奏流（唯一发声源）</h2>
+          <span class="lane-meta" id="score-meta">未送入</span>
+        </div>
+        <textarea id="score-input" spellcheck="false" placeholder="每行一帧。例如：&#10;{&quot;lane&quot;:&quot;score&quot;,&quot;type&quot;:&quot;start&quot;}&#10;{&quot;lane&quot;:&quot;score&quot;,&quot;type&quot;:&quot;note&quot;,&quot;key&quot;:&quot;C4&quot;}"></textarea>
+
+        <div class="lane-head">
+          <h2>练习提示流（永不发声）</h2>
+          <span class="lane-meta" id="hint-meta">未送入</span>
+        </div>
+        <textarea id="hint-input" spellcheck="false" placeholder="提示帧或纯文本行。文本中形如 ⟦note:C4⟧ 的内容只会作为提示展示。"></textarea>
+
+        <div class="controls">
+          <label class="switch"><input type="checkbox" id="cut-feed" /> 截断续传（按字节随机切分）</label>
+          <button id="run">送入并按序呈现</button>
+          <button id="reset" class="ghost">清空</button>
+        </div>
+        <div class="demo-row">
+          <button class="demo" data-demo="basic">载入：基础</button>
+          <button class="demo" data-demo="escapes">载入：转义引语</button>
+          <button class="demo" data-demo="race">载入：尾段/撤回竞态</button>
+          <button class="demo" data-demo="unclosed">载入：未闭合提示</button>
+        </div>
+      </section>
+
+      <section class="pane" aria-label="呈现">
+        <div class="lane-head">
+          <h2>正式字幕区（仅完整提示）</h2>
+          <span class="lane-meta" id="subtitle-count">0 条</span>
+        </div>
+        <ol id="subtitles" class="subtitles"></ol>
+        <div class="held" id="held" hidden>
+          <span id="held-count">0</span> 条提示尚未成条或等待琴音收齐，不会上屏
+        </div>
+
+        <div class="lane-head">
+          <h2>已录琴键 <span class="hint-only-badge" id="cue-badge" hidden>只看提示</span></h2>
+          <span class="lane-meta" id="key-count">0 个</span>
+        </div>
+        <div class="piano" id="piano" aria-label="琴键"></div>
+        <div class="log" id="keylog" aria-live="polite"></div>
+
+        <div class="lane-head"><h2>状态</h2></div>
+        <div class="counters" id="counters"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>提示文本中的音符写法只作提示，不驱动琴键。</span>
+      <span id="tail-state">尾段：—</span>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

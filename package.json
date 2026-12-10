@@ -1,0 +1,21 @@
+{
+  "name": "score-console",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "流式读谱台：演奏流 + 练习提示流，双模式，键帽/字幕严格隔离",
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "bench": "node --expose-gc scripts/bench.mjs",
+    "bench:single": "taskset -c 0 node --expose-gc scripts/bench.mjs --rate=4 --seconds=10",
+    "check:ui": "node scripts/ui-check.mjs",
+    "gen:rehearsal": "node --expose-gc scripts/gen-rehearsal.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
