@@ -1,0 +1,424 @@
+{
+  "format": "iem-oracle-v1",
+  "generatedAt": "2026-12-11T03:17:36.268Z",
+  "scenarios": {
+    "duo-surname-15-each": {
+      "description": "两名同姓乐手林晚/林晓各背15条提示，观众声轨严禁串入",
+      "cueFile": "duo-surname.cue.jsonl",
+      "audienceFile": "duo-surname.audience.jsonl",
+      "muxFile": "duo-surname.mux.jsonl",
+      "expected": {
+        "roster": [
+          {
+            "key": "1",
+            "musicianId": "lin-wan",
+            "name": "林晚",
+            "bindingVersion": 1
+          },
+          {
+            "key": "2",
+            "musicianId": "lin-xiao",
+            "name": "林晓",
+            "bindingVersion": 1
+          }
+        ],
+        "seats": {
+          "1": [
+            {
+              "cueId": "lw-01",
+              "beat": 2,
+              "text": "林晚专属第1条：第2拍按谱起音，长音保持",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-02",
+              "beat": 4,
+              "text": "林晚专属第2条：第4拍按谱起音，长音保持",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-03",
+              "beat": 6,
+              "text": "林晚第3条提示：你同姓同伴林晓在2号席，注意第6拍入口，不要串号",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-04",
+              "beat": 8,
+              "text": "林晚专属第4条：第8拍按谱起音，长音保持",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-05",
+              "beat": 10,
+              "text": "林晚专属第5条：第10拍按谱起音，长音保持",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-06",
+              "beat": 12,
+              "text": "林晚第6条提示：你同姓同伴林晓在2号席，注意第12拍入口，不要串号",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-07",
+              "beat": 14,
+              "text": "林晚专属第7条：第14拍按谱起音，长音保持",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-08",
+              "beat": 16,
+              "text": "林晚专属第8条：第16拍按谱起音，长音保持",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-09",
+              "beat": 18,
+              "text": "林晚第9条提示：你同姓同伴林晓在2号席，注意第18拍入口，不要串号",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-10",
+              "beat": 20,
+              "text": "林晚专属第10条：第20拍按谱起音，长音保持",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-11",
+              "beat": 22,
+              "text": "林晚专属第11条：第22拍按谱起音，长音保持",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-12",
+              "beat": 24,
+              "text": "林晚第12条提示：你同姓同伴林晓在2号席，注意第24拍入口，不要串号",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-13",
+              "beat": 26,
+              "text": "林晚专属第13条：第26拍按谱起音，长音保持",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-14",
+              "beat": 28,
+              "text": "林晚专属第14条：第28拍按谱起音，长音保持",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            },
+            {
+              "cueId": "lw-15",
+              "beat": 30,
+              "text": "林晚第15条提示：你同姓同伴林晓在2号席，注意第30拍入口，不要串号",
+              "name": "林晚",
+              "musicianId": "lin-wan"
+            }
+          ],
+          "2": [
+            {
+              "cueId": "lx-01",
+              "beat": 1,
+              "text": "林晓专属第1条：第1拍轻起，看指挥拍点",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-02",
+              "beat": 3,
+              "text": "林晓专属第2条：第3拍轻起，看指挥拍点",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-03",
+              "beat": 5,
+              "text": "林晓第3条提示：你同姓同伴林晚在1号席，注意第5拍入口，不要串号",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-04",
+              "beat": 7,
+              "text": "林晓专属第4条：第7拍轻起，看指挥拍点",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-05",
+              "beat": 9,
+              "text": "林晓专属第5条：第9拍轻起，看指挥拍点",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-06",
+              "beat": 11,
+              "text": "林晓第6条提示：你同姓同伴林晚在1号席，注意第11拍入口，不要串号",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-07",
+              "beat": 13,
+              "text": "林晓专属第7条：第13拍轻起，看指挥拍点",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-08",
+              "beat": 15,
+              "text": "林晓专属第8条：第15拍轻起，看指挥拍点",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-09",
+              "beat": 17,
+              "text": "林晓第9条提示：你同姓同伴林晚在1号席，注意第17拍入口，不要串号",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-10",
+              "beat": 19,
+              "text": "林晓专属第10条：第19拍轻起，看指挥拍点",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-11",
+              "beat": 21,
+              "text": "林晓专属第11条：第21拍轻起，看指挥拍点",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-12",
+              "beat": 23,
+              "text": "林晓第12条提示：你同姓同伴林晚在1号席，注意第23拍入口，不要串号",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-13",
+              "beat": 25,
+              "text": "林晓专属第13条：第25拍轻起，看指挥拍点",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-14",
+              "beat": 27,
+              "text": "林晓专属第14条：第27拍轻起，看指挥拍点",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            },
+            {
+              "cueId": "lx-15",
+              "beat": 29,
+              "text": "林晓第15条提示：你同姓同伴林晚在1号席，注意第29拍入口，不要串号",
+              "name": "林晓",
+              "musicianId": "lin-xiao"
+            }
+          ]
+        },
+        "audienceSegmentsDelivered": 0,
+        "cueCount": 30,
+        "onsetCount": 30,
+        "foreignFrames": 20
+      }
+    },
+    "swap-race-tail-interleave": {
+      "description": "赵磊(3)/赵蕾(7)换号试听；旧场迟来碎片提示与本场撤回在尾端闭合；历史段保留旧绑定",
+      "cueFile": "swap-race.cue.jsonl",
+      "expected": {
+        "rosterAfterSwap": [
+          {
+            "key": "3",
+            "musicianId": "zhao-lei-name",
+            "name": "赵蕾",
+            "bindingVersion": 2
+          },
+          {
+            "key": "7",
+            "musicianId": "zhao-lei",
+            "name": "赵磊",
+            "bindingVersion": 2
+          }
+        ],
+        "seats": {
+          "3": [
+            {
+              "cueId": "old-a1",
+              "beat": 4,
+              "text": "赵磊：第四拍进主旋律，保留旧耳返号3",
+              "name": "赵磊",
+              "musicianId": "zhao-lei",
+              "bindingVersion": 1,
+              "confirmed": true
+            },
+            {
+              "cueId": "old-a2",
+              "beat": 8,
+              "text": "赵磊：第八拍翻谱，旧提示号 old-a2",
+              "name": "赵磊",
+              "musicianId": "zhao-lei",
+              "bindingVersion": 1,
+              "confirmed": true
+            },
+            {
+              "cueId": "new-zhaolei2-1",
+              "beat": 14,
+              "text": "赵蕾已换到3号耳返：第十四拍独奏提示",
+              "name": "赵蕾",
+              "musicianId": "zhao-lei-name",
+              "bindingVersion": 2,
+              "confirmed": false
+            }
+          ],
+          "7": [
+            {
+              "cueId": "old-b1",
+              "beat": 6,
+              "text": "赵蕾：第六拍弱起，旧耳返号7",
+              "name": "赵蕾",
+              "musicianId": "zhao-lei-name",
+              "bindingVersion": 1,
+              "confirmed": true
+            },
+            {
+              "cueId": "new-zhaolei-1",
+              "beat": 12,
+              "text": "赵磊已换到7号耳返：第十二拍接副歌",
+              "name": "赵磊",
+              "musicianId": "zhao-lei",
+              "bindingVersion": 2,
+              "confirmed": false
+            }
+          ]
+        },
+        "absentCueIds": [
+          "late-old",
+          "cur-rev"
+        ],
+        "staleCueIds": [
+          "late-old"
+        ],
+        "revokedCueIds": [
+          "cur-rev"
+        ],
+        "swapCount": 1,
+        "revokeCount": 1,
+        "auditionCount": 3,
+        "onsetCount": 5,
+        "confirmedSegments": 3,
+        "tailLastTwoBytes": [
+          125,
+          10
+        ]
+      }
+    },
+    "edit-neighbors-stable": {
+      "description": "修改任意一条提示不牵连挪动相邻提示与拍点",
+      "cueFile": "edit-neighbors.cue.jsonl",
+      "expected": {
+        "seats": {
+          "1": [
+            {
+              "cueId": "n-1",
+              "beat": 10,
+              "text": "相邻音符提示 n-1 @beat10"
+            },
+            {
+              "cueId": "n-2",
+              "beat": 20,
+              "text": "相邻音符提示 n-2 @beat20"
+            },
+            {
+              "cueId": "n-3",
+              "beat": 30,
+              "text": "第三条被修改后的正文（只改自己）"
+            },
+            {
+              "cueId": "n-4",
+              "beat": 40,
+              "text": "相邻音符提示 n-4 @beat40"
+            },
+            {
+              "cueId": "n-5",
+              "beat": 50,
+              "text": "相邻音符提示 n-5 @beat50"
+            }
+          ]
+        },
+        "editedId": "n-3",
+        "neighborBeats": [
+          10,
+          20,
+          40,
+          50
+        ]
+      }
+    },
+    "lock-workflow-freeze": {
+      "description": "挑选提示→发送拍点→亲自试听→锁死；锁后增量命令全部拒绝",
+      "cueFile": "lock-workflow.cue.jsonl",
+      "expected": {
+        "locked": true,
+        "manifestCueIds": [
+          "lk-1",
+          "lk-2"
+        ],
+        "lockedRejected": 4,
+        "seats": {
+          "1": [
+            {
+              "cueId": "lk-1",
+              "beat": 4,
+              "text": "锁定前提示一"
+            }
+          ],
+          "2": [
+            {
+              "cueId": "lk-2",
+              "beat": 8,
+              "text": "锁定前提示二"
+            }
+          ]
+        },
+        "seatTracks": {
+          "1": [
+            {
+              "cueId": "lk-1",
+              "beat": 4,
+              "text": "锁定前提示一"
+            }
+          ],
+          "2": [
+            {
+              "cueId": "lk-2",
+              "beat": 8,
+              "text": "锁定前提示二"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

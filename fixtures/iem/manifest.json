@@ -1,0 +1,41 @@
+{
+  "format": "iem-fixture-manifest-v1",
+  "generatedAt": "2026-12-11T03:17:36.268Z",
+  "files": [
+    {
+      "name": "duo-surname.cue.jsonl",
+      "bytes": 5987,
+      "sha256": "47ce8c2301050523f4bc7b373c3a285b022dcd65cc0ba845c9216b11227356df"
+    },
+    {
+      "name": "duo-surname.audience.jsonl",
+      "bytes": 3482,
+      "sha256": "282304f5df6e51cee9ad478e9605ebdb8aaef55b6ebea326a562de458f3aa84a"
+    },
+    {
+      "name": "duo-surname.mux.jsonl",
+      "bytes": 9469,
+      "sha256": "543b0aefe7689bdd87b525bb703d01048cd6b51e77939e1fde6c5a65c16f94f2"
+    },
+    {
+      "name": "swap-race.cue.jsonl",
+      "bytes": 2101,
+      "sha256": "33d02c803416bb9e9565b38ee7ef393a6d88faf3769caa29b802829c88a78e3f"
+    },
+    {
+      "name": "edit-neighbors.cue.jsonl",
+      "bytes": 977,
+      "sha256": "63729285e4f181acab0a01cecf20ad9bc07f02688f4abf9dcb0ef8c815d8a765"
+    },
+    {
+      "name": "lock-workflow.cue.jsonl",
+      "bytes": 896,
+      "sha256": "90b1b49194908efde8e49e169055198ec217406617f41631695d380e7f52a5c9"
+    },
+    {
+      "name": "oracle.json",
+      "bytes": 13179,
+      "sha256": "8a1d4cd38ac2b49bcf5296d427cf6770aa590175057636e5a4368f319ae17956"
+    }
+  ]
+}

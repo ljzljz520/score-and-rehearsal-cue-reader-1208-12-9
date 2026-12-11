@@ -1,0 +1,177 @@
+{
+  "format": "iem-bench-v1",
+  "generatedAt": "2026-12-11T03:17:36.365Z",
+  "ok": true,
+  "thresholdMs": 55,
+  "wallMs": 56.558,
+  "environment": {
+    "node": "v22.23.4",
+    "platform": "linux",
+    "arch": "arm64",
+    "cpus": 10,
+    "cpuModel": "unknown",
+    "workerThreads": 4,
+    "seatsPerWorker": 6,
+    "totalSeats": 24,
+    "beats": 200,
+    "totalCues": 4800,
+    "totalOnsets": 4800
+  },
+  "pooledLatency": {
+    "samples": 4800,
+    "min": 0.002,
+    "p50": 0.012,
+    "p90": 0.0248,
+    "p95": 0.0307,
+    "p99": 0.1189,
+    "max": 7.0837,
+    "mean": 0.029
+  },
+  "worstWorkerP95Ms": 0.0445,
+  "workers": [
+    {
+      "workerId": 0,
+      "seatStart": 1,
+      "seatNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "cueCount": 1200,
+      "onsetCount": 1200,
+      "wallMs": 14.479,
+      "latency": {
+        "samples": 1200,
+        "min": 0.0025,
+        "p50": 0.0137,
+        "p90": 0.0303,
+        "p95": 0.0445,
+        "p99": 0.1385,
+        "max": 7.0837,
+        "mean": 0.0567
+      },
+      "beatDispatch": {
+        "samples": 200,
+        "min": 0.0143,
+        "p50": 0.0256,
+        "p90": 0.0487,
+        "p95": 0.0676,
+        "p99": 0.1404,
+        "max": 7.226,
+        "mean": 0.0714
+      },
+      "ok": true
+    },
+    {
+      "workerId": 1,
+      "seatStart": 7,
+      "seatNumbers": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "cueCount": 1200,
+      "onsetCount": 1200,
+      "wallMs": 8.728,
+      "latency": {
+        "samples": 1200,
+        "min": 0.0025,
+        "p50": 0.0137,
+        "p90": 0.027,
+        "p95": 0.0322,
+        "p99": 0.0917,
+        "max": 2.1565,
+        "mean": 0.029
+      },
+      "beatDispatch": {
+        "samples": 200,
+        "min": 0.0131,
+        "p50": 0.0273,
+        "p90": 0.0372,
+        "p95": 0.046,
+        "p99": 0.0949,
+        "max": 2.16,
+        "mean": 0.0428
+      },
+      "ok": true
+    },
+    {
+      "workerId": 2,
+      "seatStart": 13,
+      "seatNumbers": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "cueCount": 1200,
+      "onsetCount": 1200,
+      "wallMs": 5.877,
+      "latency": {
+        "samples": 1200,
+        "min": 0.002,
+        "p50": 0.0106,
+        "p90": 0.0221,
+        "p95": 0.0257,
+        "p99": 0.0422,
+        "max": 0.9153,
+        "mean": 0.0149
+      },
+      "beatDispatch": {
+        "samples": 200,
+        "min": 0.0118,
+        "p50": 0.0233,
+        "p90": 0.0313,
+        "p95": 0.0352,
+        "p99": 0.0487,
+        "max": 0.9171,
+        "mean": 0.0285
+      },
+      "ok": true
+    },
+    {
+      "workerId": 3,
+      "seatStart": 19,
+      "seatNumbers": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "cueCount": 1200,
+      "onsetCount": 1200,
+      "wallMs": 5.735,
+      "latency": {
+        "samples": 1200,
+        "min": 0.002,
+        "p50": 0.0109,
+        "p90": 0.0204,
+        "p95": 0.0236,
+        "p99": 0.049,
+        "max": 0.8675,
+        "mean": 0.0154
+      },
+      "beatDispatch": {
+        "samples": 200,
+        "min": 0.013,
+        "p50": 0.0217,
+        "p90": 0.0282,
+        "p95": 0.0319,
+        "p99": 0.0559,
+        "max": 0.8698,
+        "mean": 0.0278
+      },
+      "ok": true
+    }
+  ]
+}

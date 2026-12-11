@@ -1,0 +1,27 @@
+{"type":"show.start","lane":"iem","showId":"show-current-1211","generation":"g2"}
+{"type":"roster","lane":"iem","roster":[{"seat":3,"musicianId":"zhao-lei","name":"赵磊"},{"seat":7,"musicianId":"zhao-lei-name","name":"赵蕾"}]}
+{"type":"cue.assign","lane":"iem","id":"old-a1","seat":3,"beat":4,"text":"赵磊：第四拍进主旋律，保留旧耳返号3"}
+{"type":"cue.assign","lane":"iem","id":"old-a2","seat":3,"beat":8,"text":"赵磊：第八拍翻谱，旧提示号 old-a2"}
+{"type":"cue.assign","lane":"iem","id":"old-b1","seat":7,"beat":6,"text":"赵蕾：第六拍弱起，旧耳返号7"}
+{"type":"beat","lane":"iem","beat":4}
+{"type":"confirm","lane":"iem","cueId":"old-a1","seat":3,"beat":4}
+{"type":"beat","lane":"iem","beat":6}
+{"type":"confirm","lane":"iem","cueId":"old-b1","seat":7,"beat":6}
+{"type":"beat","lane":"iem","beat":8}
+{"type":"confirm","lane":"iem","cueId":"old-a2","seat":3,"beat":8}
+{"type":"swap","lane":"iem","swapId":"swap-zhao-1","a":3,"b":7}
+{"type":"audition","lane":"iem","seat":3}
+{"type":"cue.assign","lane":"iem","id":"new-zhaolei-1","seat":7,"beat":12,"text":"赵磊已换到7号耳返：第十二拍接副歌"}
+{"type":"cue.assign","lane":"iem","id":"new-zhaolei2-1","seat":3,"beat":14,"text":"赵蕾已换到3号耳返：第十四拍独奏提示"}
+{"type":"audition","lane":"iem","seat":7,"cueId":"new-zhaolei-1"}
+{"type":"audition","lane":"iem","seat":3,"cueId":"new-zhaolei2-1"}
+{"type":"beat","lane":"iem","beat":12}
+{"type":"beat","lane":"iem","beat":14}
+{"type":"cue.assign","lane":"iem","id":"cur-rev","seat":3,"beat":16,"text":"本场临时提示 cur-rev：第十六拍（随后撤回）"}
+{"type":"open","lane":"iem","id":"late-old","showId":"show-old-2024","generation":"g1","seat":3,"beat":15}
+{"type":"text","lane":"iem","id":"late-old","text":"旧场残留提示：赵"}
+{"type":"text","lane":"iem","id":"late-old","text":"磊请按去年的谱子在第十五拍进入"}
+{"type":"close","lane":"iem","id":"late-old"}
+{"type":"beat","lane":"iem","beat":15}
+{"type":"revoke","lane":"iem","cueId":"cur-rev"}
+{"type":"beat","lane":"iem","beat":16}

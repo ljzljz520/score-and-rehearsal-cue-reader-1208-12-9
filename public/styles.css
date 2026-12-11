@@ -52,6 +52,20 @@ header h1 { font-size: 16px; margin: 0; letter-spacing: 0.02em; }
 .mode.active { background: #23342f; color: var(--accent); }
 .status { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+.iem-entry {
+  margin-left: auto;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #202733;
+  white-space: nowrap;
+}
+.iem-entry:hover { border-color: var(--accent); }
+.iem-entry + .status { margin-left: 12px; }
+
 main {
   display: grid;
   grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.2fr);

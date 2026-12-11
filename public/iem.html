@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>指挥耳返编排台 · 流式读谱台扩展</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/iem.css" />
+  </head>
+  <body class="iem-body">
+    <header class="iem-header">
+      <h1>指挥耳返编排台</h1>
+      <a class="iem-back" href="/">← 返回流式读谱台</a>
+      <select id="scenario-select" aria-label="载入验收场景">
+        <option value="blank">空白排练（手动编排）</option>
+        <option value="duo">同姓双乐手 · 各 15 条</option>
+        <option value="swap">换耳返号 · 旧提示/撤回尾交错</option>
+        <option value="edit">修改单条 · 邻音不动</option>
+        <option value="lock">挑选→拍点→试听→锁死</option>
+        <option value="load24">24 席压测名册</option>
+      </select>
+      <button id="btn-load-scenario" class="primary">载入场景</button>
+      <button id="btn-reset" class="ghost">重置</button>
+      <div class="lock-pill" id="lock-pill">未锁定 · 排练中</div>
+    </header>
+
+    <main class="iem-main">
+      <!-- ======================= 左：编排控制 ======================= -->
+      <section class="pane iem-pane" aria-label="编排控制">
+        <div class="panel-block">
+          <h2>接收席与乐手绑定 <span class="meta" id="roster-meta">0 席</span></h2>
+          <div class="seat-grid" id="seat-grid" aria-label="接收席列表"></div>
+          <div class="form-grid" style="margin-top:10px">
+            <label class="field">席号
+              <input id="roster-seat" type="text" value="1" inputmode="numeric" />
+            </label>
+            <label class="field">乐手姓名
+              <input id="roster-name" type="text" placeholder="如：林晚" />
+            </label>
+            <label class="field full">乐手 ID（可空，按姓名生成）
+              <input id="roster-mid" type="text" placeholder="如：lin-wan" />
+            </label>
+          </div>
+          <div class="btn-row">
+            <button id="btn-bind" class="primary">绑定 / 更新席位</button>
+            <button id="btn-load24" class="ghost">填充 24 席名册</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h2>把提示挑给指定乐手</h2>
+          <div class="form-grid">
+            <label class="field">提示 ID（可空）
+              <input id="cue-id" type="text" placeholder="如：lw-01" />
+            </label>
+            <label class="field">目标席号（逗号分隔可多席）
+              <input id="cue-seat" type="text" value="1" />
+            </label>
+            <label class="field">起音拍
+              <input id="cue-beat" type="number" value="4" />
+            </label>
+            <label class="field">状态
+              <input id="cue-selected-id" type="text" readonly placeholder="点击右侧清单可载入" />
+            </label>
+            <label class="field full">提示正文
+              <textarea id="cue-text" placeholder="逐字下发到该席耳返的提示正文（支持中文与任意字节流式到达）"></textarea>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button id="btn-assign" class="primary">指派提示</button>
+            <button id="btn-update">保存修改（按 ID）</button>
+            <button id="btn-revoke" class="warn">撤回该提示</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h2>拍点时钟与亲自试听</h2>
+          <div class="transport">
+            <label class="field">目标拍
+              <input id="beat-input" type="number" value="1" />
+            </label>
+            <button id="btn-beat" class="primary">踩中拍点发送</button>
+            <button id="btn-audition">试听选中席</button>
+            <label class="switch"><input type="checkbox" id="audio-toggle" /> 耳返监听声</label>
+          </div>
+          <div class="transport" style="margin-top:8px">
+            <label class="field">从 <input id="auto-from" type="number" value="1" style="width:64px" /></label>
+            <label class="field">到 <input id="auto-to" type="number" value="30" style="width:64px" /></label>
+            <label class="field grow">间隔 ms <input id="auto-interval" type="number" value="120" /></label>
+            <button id="btn-auto">自动走拍</button>
+            <button id="btn-auto-stop" class="ghost" disabled>停止</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <h2>本场清单锁死</h2>
+          <div class="btn-row">
+            <button id="btn-lock" class="lock-btn">检查无误，锁死这场清单</button>
+            <button id="btn-unlock" class="ghost">解锁（排练修正）</button>
+          </div>
+          <div class="fingerprint" id="lock-fingerprint"></div>
+        </div>
+
+        <div class="panel-block">
+          <h2>耳返提示轨原始 JSONL（增量命令）</h2>
+          <textarea id="wire-input" spellcheck="false" style="min-height:110px" placeholder="粘贴 JSONL 增量帧；可勾选随机字节切分送入，验证任意字节掐停"></textarea>
+          <div class="controls" style="margin-top:8px">
+            <label class="switch"><input type="checkbox" id="cut-feed-iem" /> 按随机字节切分送入</label>
+            <button id="btn-feed" class="primary">送入耳返轨</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= 右：监听与核对 ======================= -->
+      <section class="pane iem-pane" aria-label="监听与核对">
+        <div class="panel-block">
+          <h2>各席实际录取的耳返轨（逐段） <span class="meta" id="track-meta">选择席位</span></h2>
+          <div class="track-seat-tabs" id="track-seat-tabs"></div>
+          <ol class="seg-list" id="track-list"></ol>
+        </div>
+
+        <div class="panel-block">
+          <h2>当前有效耳返清单 <span class="meta" id="playlist-meta">0 条</span></h2>
+          <ul class="playlist" id="playlist"></ul>
+        </div>
+
+        <div class="panel-block">
+          <h2>流式对表自检（浏览器内执行）</h2>
+          <div class="btn-row">
+            <button id="btn-selfcheck" class="primary">运行全切点 / 交错对表</button>
+            <button id="btn-bench-ui">24 席延迟自检（P95≤55ms）</button>
+          </div>
+          <div class="selfcheck-result" id="selfcheck-result"></div>
+        </div>
+
+        <div class="panel-block">
+          <h2>事件流</h2>
+          <div class="event-log" id="event-log" aria-live="polite"></div>
+        </div>
+
+        <div class="panel-block">
+          <h2>引擎计数</h2>
+          <div class="counters-grid" id="iem-counters"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="iem-footer">
+      <span>耳返轨与观众声轨 / 谱面轨严格隔离：观众帧只计数，永不进耳返。</span>
+      <span>已确认播过的段落实测保留当时的提示号与乐手绑定版本。</span>
+      <span id="footer-show">show：—</span>
+    </footer>
+
+    <script type="module" src="/iem.js"></script>
+  </body>
+</html>

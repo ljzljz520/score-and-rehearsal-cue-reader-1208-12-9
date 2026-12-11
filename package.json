@@ -10,7 +10,13 @@
     "bench": "node --expose-gc scripts/bench.mjs",
     "bench:single": "taskset -c 0 node --expose-gc scripts/bench.mjs --rate=4 --seconds=10",
     "check:ui": "node scripts/ui-check.mjs",
-    "gen:rehearsal": "node --expose-gc scripts/gen-rehearsal.mjs"
+    "check:iem:ui": "node scripts/iem-ui-check.mjs",
+    "gen:rehearsal": "node --expose-gc scripts/gen-rehearsal.mjs",
+    "gen:iem": "node scripts/gen-iem-fixture.mjs",
+    "test:iem": "node --test test/iem.test.mjs",
+    "acceptance:iem": "node scripts/iem-acceptance.mjs",
+    "bench:iem": "node scripts/iem-bench.mjs",
+    "check:iem": "node scripts/iem-check.mjs"
   },
   "engines": {
     "node": ">=20"

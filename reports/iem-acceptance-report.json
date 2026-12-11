@@ -1,0 +1,1067 @@
+{
+  "format": "iem-acceptance-v1",
+  "startedAt": "2026-12-11T03:17:36.054Z",
+  "generatedAt": "2026-12-11T03:17:36.282Z",
+  "ok": true,
+  "totals": {
+    "scenarios": 4,
+    "cutPlanReplays": 20,
+    "cutPoints": 14263,
+    "targetedCuts": 951,
+    "interleaveReplays": 4,
+    "muxReplays": 5,
+    "alignmentComparisons": 5,
+    "alignedSegments": 72,
+    "checks": 99,
+    "passed": 99,
+    "failed": 0
+  },
+  "latencyInProcess24": {
+    "kind": "in-process-24",
+    "samples": 1920,
+    "min": 0.004,
+    "p50": 0.0277,
+    "p90": 0.0497,
+    "p95": 0.0624,
+    "p99": 0.1216,
+    "max": 1.2043,
+    "mean": 0.0324,
+    "ok": true,
+    "limitMs": 55
+  },
+  "fixtures": {
+    "hashOk": true,
+    "oracleAlignOk": true,
+    "files": [
+      "duo-surname.cue.jsonl",
+      "duo-surname.audience.jsonl",
+      "duo-surname.mux.jsonl",
+      "swap-race.cue.jsonl",
+      "edit-neighbors.cue.jsonl",
+      "lock-workflow.cue.jsonl",
+      "oracle.json"
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "duo-surname-15-each",
+      "description": "两名同姓乐手林晚/林晓各背15条提示，观众声轨严禁串入",
+      "checks": 10,
+      "failures": [],
+      "masterAlignment": {
+        "ok": true,
+        "seatCount": 2,
+        "comparedSegments": 30,
+        "expectedSegments": 30,
+        "actualSegments": 30,
+        "mismatchCount": 0
+      },
+      "targetedCuts": 320,
+      "targetedFailures": 0,
+      "failureCount": 0
+    },
+    {
+      "name": "swap-race-tail-interleave",
+      "description": "赵磊(3)/赵蕾(7)换号试听；旧场迟来碎片提示与本场撤回在尾端闭合；历史段保留旧绑定",
+      "checks": 10,
+      "failures": [],
+      "masterAlignment": {
+        "ok": true,
+        "seatCount": 2,
+        "comparedSegments": 5,
+        "expectedSegments": 5,
+        "actualSegments": 5,
+        "mismatchCount": 0
+      },
+      "targetedCuts": 320,
+      "targetedFailures": 0,
+      "failureCount": 0
+    },
+    {
+      "name": "edit-neighbors-stable",
+      "description": "修改任意一条提示不牵连挪动相邻提示与拍点",
+      "checks": 10,
+      "failures": [],
+      "masterAlignment": {
+        "ok": true,
+        "seatCount": 1,
+        "comparedSegments": 5,
+        "expectedSegments": 5,
+        "actualSegments": 5,
+        "mismatchCount": 0
+      },
+      "targetedCuts": 180,
+      "targetedFailures": 0,
+      "failureCount": 0
+    },
+    {
+      "name": "lock-workflow-freeze",
+      "description": "挑选提示→发送拍点→亲自试听→锁死；锁后增量命令全部拒绝",
+      "checks": 10,
+      "failures": [],
+      "masterAlignment": {
+        "ok": true,
+        "seatCount": 2,
+        "comparedSegments": 2,
+        "expectedSegments": 2,
+        "actualSegments": 2,
+        "mismatchCount": 0
+      },
+      "targetedCuts": 131,
+      "targetedFailures": 0,
+      "failureCount": 0
+    }
+  ],
+  "failures": [],
+  "checks": [
+    {
+      "scope": "duo-surname-15-each",
+      "name": "whole-track parse matches independent master",
+      "ok": true,
+      "detail": {
+        "seats": 2,
+        "comparedSegments": 30,
+        "expectedSegments": 30,
+        "actualSegments": 30
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "cut plan byte-at-a-time: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "cut plan byte-at-a-time: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 30
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "cut plan fixed-3: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "cut plan fixed-3: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 30
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "cut plan fixed-17: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "cut plan fixed-17: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 30
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "cut plan seven-ways: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "cut plan seven-ways: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 30
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "cut plan random-seeded: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "cut plan random-seeded: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 30
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "targeted sensitive-field/CJK cuts (320 positions) all match",
+      "ok": true,
+      "detail": {
+        "offsets": 320,
+        "failures": 0
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "foreign audience track hard-inserted mid-replay: IEM state identical",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "interleaved replay per-seat ledger aligns",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "audience bytes counted as foreign and never delivered",
+      "ok": true,
+      "detail": {
+        "foreign": 20,
+        "expectedForeign": 20,
+        "leakedTexts": []
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "byte-at-a-time cue cut + interleaved foreign track matches",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "mux whole parse aligns with master",
+      "ok": true,
+      "detail": {
+        "seats": 2,
+        "comparedSegments": 30,
+        "expectedSegments": 30,
+        "actualSegments": 30
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "mux isolates exactly the audience frames",
+      "ok": true,
+      "detail": {
+        "foreign": 20
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "mux cut plan byte-at-a-time: identical to mux whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "mux cut plan fixed-3: identical to mux whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "mux cut plan fixed-17: identical to mux whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "mux cut plan seven-ways: identical to mux whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "mux cut plan random-seeded: identical to mux whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "two same-surname musicians each have exactly 15 segments",
+      "ok": true,
+      "detail": {
+        "seat1": 15,
+        "seat2": 15
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "seat 1 always maps to 林晚 / lin-wan",
+      "ok": true,
+      "detail": {
+        "names": [
+          "林晚"
+        ]
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "seat 2 always maps to 林晓 / lin-xiao",
+      "ok": true,
+      "detail": {
+        "names": [
+          "林晓"
+        ]
+      }
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "cue ids never cross the seat boundary",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "onset beats are the authored even/odd positions",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "all 30 cue texts match verbatim",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "scope": "duo-surname-15-each",
+      "name": "roster binding versions are all 1 before any swap",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "whole-track parse matches independent master",
+      "ok": true,
+      "detail": {
+        "seats": 2,
+        "comparedSegments": 5,
+        "expectedSegments": 5,
+        "actualSegments": 5
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "cut plan byte-at-a-time: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "cut plan byte-at-a-time: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 5
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "cut plan fixed-3: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "cut plan fixed-3: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 5
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "cut plan fixed-17: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "cut plan fixed-17: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 5
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "cut plan seven-ways: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "cut plan seven-ways: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 5
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "cut plan random-seeded: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "cut plan random-seeded: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 5
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "targeted sensitive-field/CJK cuts (320 positions) all match",
+      "ok": true,
+      "detail": {
+        "offsets": 320,
+        "failures": 0
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "foreign audience track hard-inserted mid-replay: IEM state identical",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "interleaved replay per-seat ledger aligns",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "audience bytes counted as foreign and never delivered",
+      "ok": true,
+      "detail": {
+        "foreign": 20,
+        "expectedForeign": 20,
+        "leakedTexts": []
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "byte-at-a-time cue cut + interleaved foreign track matches",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "roster after swap: seat 3 -> 赵蕾(v2), seat 7 -> 赵磊(v2)",
+      "ok": true,
+      "detail": [
+        {
+          "key": "3",
+          "seat": 3,
+          "seatNo": 3,
+          "musicianId": "zhao-lei-name",
+          "name": "赵蕾",
+          "bindingVersion": 2,
+          "boundSeq": 12
+        },
+        {
+          "key": "7",
+          "seat": 7,
+          "seatNo": 7,
+          "musicianId": "zhao-lei",
+          "name": "赵磊",
+          "bindingVersion": 2,
+          "boundSeq": 12
+        }
+      ]
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "seat 3 history keeps old labels on confirmed segments",
+      "ok": true,
+      "detail": [
+        {
+          "id": "old-a1",
+          "name": "赵磊",
+          "v": 1,
+          "confirmed": true
+        },
+        {
+          "id": "old-a2",
+          "name": "赵磊",
+          "v": 1,
+          "confirmed": true
+        },
+        {
+          "id": "new-zhaolei2-1",
+          "name": "赵蕾",
+          "v": 2,
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "seat 3 post-swap delivery carries the NEW binding snapshot",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "seat 7 history keeps 赵蕾 old label then delivers 赵磊 under v2",
+      "ok": true,
+      "detail": [
+        {
+          "id": "old-b1",
+          "name": "赵蕾",
+          "v": 1,
+          "confirmed": true
+        },
+        {
+          "id": "new-zhaolei-1",
+          "name": "赵磊",
+          "v": 2,
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "late stale show-old cue and current revoked cue never deliver",
+      "ok": true,
+      "detail": {
+        "deliveredIds": [
+          "old-a1",
+          "old-b1",
+          "old-a2",
+          "new-zhaolei-1",
+          "new-zhaolei2-1"
+        ]
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "stale cue retained for audit with status stale",
+      "ok": true,
+      "detail": {
+        "id": "late-old",
+        "text": "旧场残留提示：赵磊请按去年的谱子在第十五拍进入",
+        "seatKey": "3",
+        "seat": 3,
+        "seatNo": 3,
+        "seatKeys": [
+          "3"
+        ],
+        "beat": 15,
+        "showId": "show-old-2024",
+        "generation": "g1",
+        "version": 1,
+        "status": "stale",
+        "source": "fragment",
+        "createdAtSeq": 24,
+        "updatedAtSeq": 24,
+        "revokedAtSeq": null
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "revoked cue status and beat-index removal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "exactly one swap and one revoke counted",
+      "ok": true,
+      "detail": {
+        "lines": 27,
+        "frames": 27,
+        "malformed": 0,
+        "ignored": 0,
+        "foreign": 0,
+        "roster": 2,
+        "cues": 7,
+        "updates": 0,
+        "fragments": 3,
+        "revokes": 1,
+        "swaps": 1,
+        "beats": 7,
+        "onsets": 5,
+        "auditions": 3,
+        "confirms": 3,
+        "stale": 1,
+        "lockedRejected": 0,
+        "incomplete": 0
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "three audition records exist and none enter recorded tracks",
+      "ok": true,
+      "detail": {
+        "auditions": [
+          {
+            "seat": "3",
+            "cue": "old-a1",
+            "name": "赵蕾"
+          },
+          {
+            "seat": "7",
+            "cue": "new-zhaolei-1",
+            "name": "赵磊"
+          },
+          {
+            "seat": "3",
+            "cue": "new-zhaolei2-1",
+            "name": "赵蕾"
+          }
+        ],
+        "trackKinds": [
+          "old-a1",
+          "old-a2",
+          "new-zhaolei2-1",
+          "old-b1",
+          "new-zhaolei-1"
+        ]
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "five official onsets across the two seats",
+      "ok": true,
+      "detail": {
+        "onsets": 5,
+        "t3": 3,
+        "t7": 2
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "tape terminates with closing brace + LF (tail-two-bytes target)",
+      "ok": true,
+      "detail": {
+        "lastTwo": [
+          125,
+          10
+        ]
+      }
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "tail/edge cut @2099 replays identical ledger",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "tail/edge cut @2100 replays identical ledger",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "tail/edge cut @2098 replays identical ledger",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "tail/edge cut @1 replays identical ledger",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "swap-race-tail-interleave",
+      "name": "cut exactly at length-2: segment-by-segment master alignment",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "whole-track parse matches independent master",
+      "ok": true,
+      "detail": {
+        "seats": 1,
+        "comparedSegments": 5,
+        "expectedSegments": 5,
+        "actualSegments": 5
+      }
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "cut plan byte-at-a-time: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "cut plan byte-at-a-time: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 5
+      }
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "cut plan fixed-3: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "cut plan fixed-3: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 5
+      }
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "cut plan fixed-17: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "cut plan fixed-17: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 5
+      }
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "cut plan seven-ways: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "cut plan seven-ways: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 5
+      }
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "cut plan random-seeded: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "cut plan random-seeded: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 5
+      }
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "targeted sensitive-field/CJK cuts (180 positions) all match",
+      "ok": true,
+      "detail": {
+        "offsets": 180,
+        "failures": 0
+      }
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "five segments remain in beat order after the middle edit",
+      "ok": true,
+      "detail": [
+        {
+          "id": "n-1",
+          "beat": 10,
+          "text": "相邻音符提示 n-1 @beat10"
+        },
+        {
+          "id": "n-2",
+          "beat": 20,
+          "text": "相邻音符提示 n-2 @beat20"
+        },
+        {
+          "id": "n-3",
+          "beat": 30,
+          "text": "第三条被修改后的正文（只改自己）"
+        },
+        {
+          "id": "n-4",
+          "beat": 40,
+          "text": "相邻音符提示 n-4 @beat40"
+        },
+        {
+          "id": "n-5",
+          "beat": 50,
+          "text": "相邻音符提示 n-5 @beat50"
+        }
+      ]
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "only n-3 text changed; neighbours keep verbatim text and beats",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "scope": "edit-neighbors-stable",
+      "name": "cue versions show exactly one update on n-3",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "whole-track parse matches independent master",
+      "ok": true,
+      "detail": {
+        "seats": 2,
+        "comparedSegments": 2,
+        "expectedSegments": 2,
+        "actualSegments": 2
+      }
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "cut plan byte-at-a-time: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "cut plan byte-at-a-time: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 2
+      }
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "cut plan fixed-3: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "cut plan fixed-3: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 2
+      }
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "cut plan fixed-17: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "cut plan fixed-17: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 2
+      }
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "cut plan seven-ways: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "cut plan seven-ways: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 2
+      }
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "cut plan random-seeded: snapshot identical to whole parse",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "cut plan random-seeded: seat ledger alignment",
+      "ok": true,
+      "detail": {
+        "segments": 2
+      }
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "targeted sensitive-field/CJK cuts (131 positions) all match",
+      "ok": true,
+      "detail": {
+        "offsets": 131,
+        "failures": 0
+      }
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "show is locked with an iem-lock-v1 manifest",
+      "ok": true,
+      "detail": {
+        "locked": true
+      }
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "locked manifest contains exactly lk-1/lk-2",
+      "ok": true,
+      "detail": [
+        "lk-1",
+        "lk-2"
+      ]
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "manifest fingerprint is 8 hex chars and stable",
+      "ok": true,
+      "detail": "a769eda1"
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "four post-lock mutation frames were rejected and counted",
+      "ok": true,
+      "detail": {
+        "lines": 13,
+        "frames": 13,
+        "malformed": 0,
+        "ignored": 0,
+        "foreign": 0,
+        "roster": 2,
+        "cues": 2,
+        "updates": 0,
+        "fragments": 0,
+        "revokes": 0,
+        "swaps": 0,
+        "beats": 2,
+        "onsets": 2,
+        "auditions": 2,
+        "confirms": 0,
+        "stale": 0,
+        "lockedRejected": 4,
+        "incomplete": 0
+      }
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "locked ledger still contains the two pre-lock onsets",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "post-lock tamper did not rewrite lk-1 text",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "scope": "lock-workflow-freeze",
+      "name": "post-lock revoke/swap did not mutate state",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "scope": "fixtures",
+      "name": "all fixture files match manifest byte lengths and sha256",
+      "ok": true,
+      "detail": [
+        {
+          "name": "duo-surname.cue.jsonl",
+          "bytes": 5987,
+          "sha256": "47ce8c2301050523f4bc7b373c3a285b022dcd65cc0ba845c9216b11227356df",
+          "ok": true
+        },
+        {
+          "name": "duo-surname.audience.jsonl",
+          "bytes": 3482,
+          "sha256": "282304f5df6e51cee9ad478e9605ebdb8aaef55b6ebea326a562de458f3aa84a",
+          "ok": true
+        },
+        {
+          "name": "duo-surname.mux.jsonl",
+          "bytes": 9469,
+          "sha256": "543b0aefe7689bdd87b525bb703d01048cd6b51e77939e1fde6c5a65c16f94f2",
+          "ok": true
+        },
+        {
+          "name": "swap-race.cue.jsonl",
+          "bytes": 2101,
+          "sha256": "33d02c803416bb9e9565b38ee7ef393a6d88faf3769caa29b802829c88a78e3f",
+          "ok": true
+        },
+        {
+          "name": "edit-neighbors.cue.jsonl",
+          "bytes": 977,
+          "sha256": "63729285e4f181acab0a01cecf20ad9bc07f02688f4abf9dcb0ef8c815d8a765",
+          "ok": true
+        },
+        {
+          "name": "lock-workflow.cue.jsonl",
+          "bytes": 896,
+          "sha256": "90b1b49194908efde8e49e169055198ec217406617f41631695d380e7f52a5c9",
+          "ok": true
+        },
+        {
+          "name": "oracle.json",
+          "bytes": 13179,
+          "sha256": "8a1d4cd38ac2b49bcf5296d427cf6770aa590175057636e5a4368f319ae17956",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "scope": "fixtures",
+      "name": "generated fixture tapes align to oracle.json master ledgers",
+      "ok": true,
+      "detail": [
+        {
+          "scenario": "duo-surname-15-each",
+          "ok": true,
+          "mismatches": [],
+          "compared": 30
+        },
+        {
+          "scenario": "swap-race-tail-interleave",
+          "ok": true,
+          "mismatches": [],
+          "compared": 5
+        },
+        {
+          "scenario": "edit-neighbors-stable",
+          "ok": true,
+          "mismatches": [],
+          "compared": 5
+        },
+        {
+          "scenario": "lock-workflow-freeze",
+          "ok": true,
+          "mismatches": [],
+          "compared": 2
+        }
+      ]
+    },
+    {
+      "scope": "latency",
+      "name": "in-process 24-seat P95 <= 55ms",
+      "ok": true,
+      "detail": {
+        "samples": 1920,
+        "min": 0.004,
+        "p50": 0.0277,
+        "p90": 0.0497,
+        "p95": 0.0624,
+        "p99": 0.1216,
+        "max": 1.2043,
+        "mean": 0.0324
+      }
+    }
+  ]
+}

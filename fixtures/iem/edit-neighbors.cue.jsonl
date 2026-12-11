@@ -1,0 +1,13 @@
+{"type":"show.start","lane":"iem","showId":"show-edit"}
+{"type":"roster","lane":"iem","roster":[{"seat":1,"musicianId":"chen-zhou","name":"陈舟"}]}
+{"type":"cue.assign","lane":"iem","id":"n-1","seat":1,"beat":10,"text":"相邻音符提示 n-1 @beat10"}
+{"type":"cue.assign","lane":"iem","id":"n-2","seat":1,"beat":20,"text":"相邻音符提示 n-2 @beat20"}
+{"type":"cue.assign","lane":"iem","id":"n-3","seat":1,"beat":30,"text":"相邻音符提示 n-3 @beat30"}
+{"type":"cue.assign","lane":"iem","id":"n-4","seat":1,"beat":40,"text":"相邻音符提示 n-4 @beat40"}
+{"type":"cue.assign","lane":"iem","id":"n-5","seat":1,"beat":50,"text":"相邻音符提示 n-5 @beat50"}
+{"type":"beat","lane":"iem","beat":10}
+{"type":"beat","lane":"iem","beat":20}
+{"type":"cue.update","lane":"iem","cueId":"n-3","text":"第三条被修改后的正文（只改自己）"}
+{"type":"beat","lane":"iem","beat":30}
+{"type":"beat","lane":"iem","beat":40}
+{"type":"beat","lane":"iem","beat":50}

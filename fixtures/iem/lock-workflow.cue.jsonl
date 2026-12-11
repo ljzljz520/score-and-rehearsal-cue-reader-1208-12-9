@@ -1,0 +1,13 @@
+{"type":"show.start","lane":"iem","showId":"show-lock-demo"}
+{"type":"roster","lane":"iem","roster":[{"seat":1,"musicianId":"a1","name":"指挥助理甲"},{"seat":2,"musicianId":"a2","name":"指挥助理乙"}]}
+{"type":"cue.assign","lane":"iem","id":"lk-1","seat":1,"beat":4,"text":"锁定前提示一"}
+{"type":"cue.assign","lane":"iem","id":"lk-2","seat":2,"beat":8,"text":"锁定前提示二"}
+{"type":"beat","lane":"iem","beat":4}
+{"type":"beat","lane":"iem","beat":8}
+{"type":"audition","lane":"iem","seat":1,"cueId":"lk-1"}
+{"type":"audition","lane":"iem","seat":2,"cueId":"lk-2"}
+{"type":"lock","lane":"iem","label":"本场清单锁死"}
+{"type":"cue.assign","lane":"iem","id":"lk-after","seat":1,"beat":12,"text":"锁后新增"}
+{"type":"cue.update","lane":"iem","cueId":"lk-1","text":"锁后篡改"}
+{"type":"revoke","lane":"iem","cueId":"lk-2"}
+{"type":"swap","lane":"iem","a":1,"b":2}
